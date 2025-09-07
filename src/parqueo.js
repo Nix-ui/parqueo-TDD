@@ -23,7 +23,9 @@ class Parqueo{
     return this.tickets;
   }
   calcularPrecio(ticket, horaSalida){
-    const horas = Math.ceil((Ticket.toMinutes(horaSalida) - Ticket.toMinutes(ticket.parquimetro))/60);
+    let minutos = (Ticket.toMinutes(horaSalida) - Ticket.toMinutes(ticket.parquimetro))
+    minutos = minutos < 0 ? minutos +  Ticket.toMinutes("24:00"): minutos;
+    const horas = Math.ceil((minutos/60).toPrecision(2));
     const isDay = Ticket.toMinutes(ticket.parquimetro) >= Ticket.toMinutes('06:00') && Ticket.toMinutes(ticket.parquimetro) < Ticket.toMinutes('22:00');
     return isDay ? horas * 10 : horas * 6;
   }

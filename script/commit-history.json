@@ -114,12 +114,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "37a2399b22e1a1978c2c7e8183fb84bb2274145f",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-07T13:40:16.000Z",
       "message": "feat && refactor: calcular el precio del parqueo de noche",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/37a2399b22e1a1978c2c7e8183fb84bb2274145f"
     },
     "stats": {
       "total": 15,
@@ -129,6 +129,25 @@
     },
     "coverage": 100,
     "test_count": 7,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-07T13:48:38.000Z",
+      "message": "feat: Calcula y muestra el precio de un vehiculo que ingresa en la noche y se va al dia siguiente antes de las 6",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 9,
+      "additions": 8,
+      "deletions": 1,
+      "date": "2025-09-07"
+    },
+    "coverage": 100,
+    "test_count": 8,
     "failed_tests": 0,
     "conclusion": "success"
   }

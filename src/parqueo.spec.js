@@ -46,4 +46,9 @@ describe('Parqueo',()=>{
     let parque = parqueo.registrar(1,'Suzuki','22:00');
     expect(parqueo.calcularPrecio(parque,"23:00")).toEqual(6);
   });
+  it("Deberia devolver el precio de un ticket que se quedo en la noche y se salio en la mañana",()=>{
+    let parqueo = new Parqueo();
+    let parque = parqueo.registrar(1,'Suzuki','23:00');
+    expect(parqueo.calcularPrecio(parque,"01:00")).toEqual(12);
+  });
 });
