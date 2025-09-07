@@ -19,7 +19,7 @@ class Parqueo{
     return this.tickets;
   }
   calcularPrecio(ticket, horaSalida){
-    return 10;
+    return (parseInt(horaSalida) - parseInt(ticket.parquimetro) + 1).toPrecision(2)*10 ;
   }
 }
 
