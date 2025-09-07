@@ -1,11 +1,11 @@
 [
   {
-    "sha": "HEAD",
+    "sha": "8d9baacf26c8e7492a76f1447dde15a8a174d814",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-07T01:49:22.000Z",
       "message": "feat: registro de 1 vehiculo en un espacio de estacionamiento",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/8d9baacf26c8e7492a76f1447dde15a8a174d814"
     },
     "stats": {
       "total": 162,
@@ -15,6 +15,25 @@
     },
     "coverage": 100,
     "test_count": 1,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-07T01:52:57.000Z",
+      "message": "feat: registrar un vehiculo cualquiera a un espacio cualquiera, con cualquier horario",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 11,
+      "additions": 7,
+      "deletions": 4,
+      "date": "2025-09-07"
+    },
+    "coverage": 100,
+    "test_count": 2,
     "failed_tests": 0,
     "conclusion": "success"
   }
