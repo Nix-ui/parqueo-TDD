@@ -21,4 +21,14 @@ describe('Parqueo',()=>{
     ]);
     expect(parqueo.getTickets()).toEqual(expectedResult);
   })
+  it("Deberia registrar y guardar mas de un ticket en el parqueo",()=>{
+    let parqueo = new Parqueo();
+    parqueo.registrar(1,'Suzuki','10:00');
+    parqueo.registrar(2,'Misubishi','12:00');
+    const expectedResult = new Map([
+      [1,new Ticket(1,'Suzuki','10:00')],
+      [2,new Ticket(2,'Misubishi','12:00')]
+    ]);
+    expect(parqueo.getTickets()).toEqual(expectedResult);
+  })
 });

@@ -38,12 +38,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "f932d7ae020dcb667c64623ebcf72974f4a37d2f",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-07T02:17:45.000Z",
       "message": "feat && refactor:registro de los ticket emitidoa en el parqueo, logica del registro y del ticket hechos objetos",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/f932d7ae020dcb667c64623ebcf72974f4a37d2f"
     },
     "stats": {
       "total": 47,
@@ -53,6 +53,25 @@
     },
     "coverage": 100,
     "test_count": 3,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-07T02:32:14.000Z",
+      "message": "feat: Se guardan mas de un ticket en el Parqueo",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 10,
+      "additions": 10,
+      "deletions": 0,
+      "date": "2025-09-07"
+    },
+    "coverage": 100,
+    "test_count": 4,
     "failed_tests": 0,
     "conclusion": "success"
   }
