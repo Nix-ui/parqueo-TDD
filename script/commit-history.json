@@ -133,12 +133,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "c9b20af73f9189a5249159bbc7fdc944567ecc2a",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-07T13:48:38.000Z",
       "message": "feat: Calcula y muestra el precio de un vehiculo que ingresa en la noche y se va al dia siguiente antes de las 6",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/c9b20af73f9189a5249159bbc7fdc944567ecc2a"
     },
     "stats": {
       "total": 9,
@@ -148,6 +148,25 @@
     },
     "coverage": 100,
     "test_count": 8,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-07T14:28:27.000Z",
+      "message": "feat: Se calcula el precio de un vehiculo que ingresa en un horario antes de las 6:00 y se va despues de dicha hora",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 80,
+      "additions": 69,
+      "deletions": 11,
+      "date": "2025-09-07"
+    },
+    "coverage": 85.71,
+    "test_count": 9,
     "failed_tests": 0,
     "conclusion": "success"
   }

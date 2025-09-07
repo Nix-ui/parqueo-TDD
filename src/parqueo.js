@@ -12,23 +12,76 @@ class Ticket{
     return parseInt(hours) * 60 + parseInt(minutes);
   }
 }
-class Parqueo{
-  tickets =new Map();
+class Parqueo {
+  tickets = new Map();
+
   registrar(espacio, vehiculo, parquimetro) {
-    this.tickets.set(espacio, 
-    new Ticket(espacio, vehiculo, parquimetro));
+    this.tickets.set(espacio, new Ticket(espacio, vehiculo, parquimetro));
     return this.tickets.get(espacio);
   }
-  getTickets(){
+
+  getTickets() {
     return this.tickets;
   }
-  calcularPrecio(ticket, horaSalida){
-    let minutos = (Ticket.toMinutes(horaSalida) - Ticket.toMinutes(ticket.parquimetro))
-    minutos = minutos < 0 ? minutos +  Ticket.toMinutes("24:00"): minutos;
-    const horas = Math.ceil((minutos/60).toPrecision(2));
-    const isDay = Ticket.toMinutes(ticket.parquimetro) >= Ticket.toMinutes('06:00') && Ticket.toMinutes(ticket.parquimetro) < Ticket.toMinutes('22:00');
-    return isDay ? horas * 10 : horas * 6;
+
+  calculateDay(hraIngreso, hraSalida) {
+    let minutes = Ticket.toMinutes(hraSalida) - Ticket.toMinutes(hraIngreso);
+    if (minutes < 0) minutes += Ticket.toMinutes("24:00");
+    const horas = Math.ceil(minutes / 60);
+    return horas * 10;
+  }
+
+  calculateNight(hraIngreso, hraSalida) {
+    let minutes = Ticket.toMinutes(hraSalida) - Ticket.toMinutes(hraIngreso);
+    if (minutes < 0) minutes += Ticket.toMinutes("24:00");
+    const horas = Math.ceil(minutes / 60);
+    return horas * 6;
+  }
+
+  calculateMix(hraIngreso, hraSalida) {
+    if (this.isNight(hraIngreso) && this.isDay(hraSalida)) {
+      return (
+        this.calculateNight(hraIngreso, "06:00") +
+        this.calculateDay("06:00", hraSalida)
+      );
+    }
+    // Si entra de día y sale de noche
+    if (this.isDay(hraIngreso) && this.isNight(hraSalida)) {
+      return (
+        this.calculateDay(hraIngreso, "22:00") +
+        this.calculateNight("22:00", hraSalida)
+      );
+    }
+    return 0;
+  }
+
+  isDay(hra) {
+    return (
+      Ticket.toMinutes(hra) >= Ticket.toMinutes("06:00") &&
+      Ticket.toMinutes(hra) < Ticket.toMinutes("22:00")
+    );
+  }
+
+  isNight(hra) {
+    return (
+      Ticket.toMinutes(hra) >= Ticket.toMinutes("22:00") ||
+      Ticket.toMinutes(hra) < Ticket.toMinutes("06:00")
+    );
+  }
+
+  isMixed(hraIngreso, hraSalida) {
+    return (
+      (this.isDay(hraIngreso) && this.isNight(hraSalida)) ||
+      (this.isNight(hraIngreso) && this.isDay(hraSalida))
+    );
+  }
+
+  calcularPrecio(ticket, horaSalida) {
+    return this.isMixed(ticket.parquimetro, horaSalida)? this.calculateMix(ticket.parquimetro, horaSalida):
+      this.isDay(ticket.parquimetro) && this.isDay(horaSalida)? this.calculateDay(ticket.parquimetro, horaSalida):
+      this.isNight(ticket.parquimetro) && this.isNight(horaSalida)? this.calculateNight(ticket.parquimetro, horaSalida): 0;
   }
 }
+
 
 export { Parqueo,Ticket };
