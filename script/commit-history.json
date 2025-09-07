@@ -57,12 +57,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "40ae811b3aed5be4ed35dc71de7ffd9e27abf5aa",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-07T02:32:14.000Z",
       "message": "feat: Se guardan mas de un ticket en el Parqueo",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/40ae811b3aed5be4ed35dc71de7ffd9e27abf5aa"
     },
     "stats": {
       "total": 10,
@@ -72,6 +72,25 @@
     },
     "coverage": 100,
     "test_count": 4,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-07T03:52:11.000Z",
+      "message": "feat: se calcula el precio de un ticket",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 43,
+      "additions": 37,
+      "deletions": 6,
+      "date": "2025-09-07"
+    },
+    "coverage": 100,
+    "test_count": 5,
     "failed_tests": 0,
     "conclusion": "success"
   }

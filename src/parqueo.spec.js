@@ -30,5 +30,10 @@ describe('Parqueo',()=>{
       [2,new Ticket(2,'Misubishi','12:00')]
     ]);
     expect(parqueo.getTickets()).toEqual(expectedResult);
-  })
+  });
+  it("Deberia devolver el precio de un ticket de menos de 1hr",()=>{
+    let parqueo = new Parqueo();
+    let parque = parqueo.registrar(1,'Suzuki','10:00');
+    expect(parqueo.calcularPrecio(parque,"10:20")).toEqual(10);
+  });
 });

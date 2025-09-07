@@ -11,12 +11,15 @@ class Ticket{
 class Parqueo{
   tickets =new Map();
   registrar(espacio, vehiculo, parquimetro) {
-    this.tickets.set(this.tickets.size+1, 
+    this.tickets.set(espacio, 
     new Ticket(espacio, vehiculo, parquimetro));
-    return this.tickets.get(this.tickets.size);
+    return this.tickets.get(espacio);
   }
   getTickets(){
     return this.tickets;
+  }
+  calcularPrecio(ticket, horaSalida){
+    return 10;
   }
 }
 
