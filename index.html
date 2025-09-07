@@ -1,18 +1,53 @@
 <!DOCTYPE html>
 <html xml:lang="es">
   <head>
-    <title>Sumador</title>
+    <title>Parqueo</title>
   </head>
+  <style>
+    .hidden {
+      display: none;
+    }
+
+  </style>
   <body>
-    <h1>Sumador</h1>
-    <form id="sumar-form">
-      <label for="primer-numero">Primer número:</label>
-      <input type="number" id="primer-numero" />
-      <label for="segundo-numero">Segundo número:</label>
-      <input type="number" id="segundo-numero" />
-      <input type="submit" value="Sumar" id="sumar-button" />
+    <h1>Parqueo</h1>
+    <form id="parqueo-form">
+      <label for="espacio-de-estacionamiento">Espacio del Garaje</label>
+      <input type="number" id="espacio-de-estacionamiento">
+      <label for="vehiculo">Vehiculo</label>
+      <input type="text" id="vehiculo">
+      <label for="dia-ingreso">Dia</label>
+      <input type="date" name="dia-ingreso" id="dia-ingreso">
+      <label for="parquimetro">Parquimetro</label>
+      <input type="time" name="parquimetro" id="parquimetro">
+      <input type="submit" value="Registrar" id="registrar-button" />
     </form>
-    <div id="resultado-div"></div>
+    <div id="tickets-div" class="hidden">
+      <h2>Tickets</h2>
+      <table>
+        <tr>
+          <th>Ticket</th>
+          <th>Parquimetro</th>
+          <th>Entrada</th>
+          <th>Salida</th>
+        </tr>
+      </table>
+    </div>
+    <label for="retirar-view">Retirar</label>
+    <input type="checkbox" name="retirar-view" id="retirar-view">
+    <form id="retirar-form" class="hidden">
+      <label for="ticket">Ticket</label>
+      <select name="ticket" id="select-ticket">
+      </select>
+      <label for="dia-salida">Dia Salida</label>
+      <input type="date" name="dia-salida" id="dia-salida">
+      <label for="ticket-extraviado"> Ticket Extraviado</label>
+      <input type="checkbox" name="ticket-extraviado" id="ticket-extraviado">
+      <input type="submit" value="Retirar" id="retirar-button" />
+    </form>
+    <div>
+      <p id="resultado-div"></p>
+    </div>
 
     <script type="module" src="./src/presenter.js"></script>
   </body>

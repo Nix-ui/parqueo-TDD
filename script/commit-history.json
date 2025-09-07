@@ -1,0 +1,21 @@
+[
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-07T01:49:22.000Z",
+      "message": "feat: registro de 1 vehiculo en un espacio de estacionamiento",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 162,
+      "additions": 128,
+      "deletions": 34,
+      "date": "2025-09-07"
+    },
+    "coverage": 100,
+    "test_count": 1,
+    "failed_tests": 0,
+    "conclusion": "success"
+  }
+]

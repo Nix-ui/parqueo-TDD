@@ -1,15 +1,23 @@
-import sumar from "./sumador";
 
-const first = document.querySelector("#primer-numero");
-const second = document.querySelector("#segundo-numero");
-const form = document.querySelector("#sumar-form");
-const div = document.querySelector("#resultado-div");
+const parqueoForm = document.querySelector('#parqueo-form');
+const ticketsDiv = document.querySelector('#tickets-div');
+const retirarForm = document.querySelector('#retirar-form');
+const retirarView = document.querySelector('#retirar-view');
 
-form.addEventListener("submit", (event) => {
+const espacioDeEstacionamientoInput = document.querySelector('#espacio-de-estacionamiento');
+const vehiculoInput = document.querySelector('#vehiculo');
+const diaIngreso = document.querySelector('#dia-ingreso');
+const diaSalida = document.querySelector('#dia-salida');
+const parquimetroInput = document.querySelector('#parquimetro');
+const registrar = document.querySelector('#registrar-button');
+const ticketsTable = ticketsDiv.querySelector('table');
+const selectTicket = retirarForm.querySelector('#select-ticket');
+const retirarButton = retirarForm.querySelector('#retirar-button');
+
+parqueoForm.addEventListener('submit', (event) => {
   event.preventDefault();
+});
 
-  const firstNumber = Number.parseInt(first.value);
-  const secondNumber = Number.parseInt(second.value);
-
-  div.innerHTML = "<p>" + sumar(firstNumber, secondNumber) + "</p>";
+retirarView.addEventListener('change', () => {
+  retirarForm.classList.toggle('hidden');
 });
