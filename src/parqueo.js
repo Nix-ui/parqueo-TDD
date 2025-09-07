@@ -7,6 +7,10 @@ class Ticket{
     this.vehiculo = vehiculo;
     this.parquimetro = parquimetro;
   }
+  static toMinutes(hora) {
+    const [hours, minutes] = hora.split(':').map(Number);
+    return parseInt(hours) * 60 + parseInt(minutes);
+  }
 }
 class Parqueo{
   tickets =new Map();
@@ -19,7 +23,9 @@ class Parqueo{
     return this.tickets;
   }
   calcularPrecio(ticket, horaSalida){
-    return (parseInt(horaSalida) - parseInt(ticket.parquimetro) + 1).toPrecision(2)*10 ;
+    const horas = Math.ceil((Ticket.toMinutes(horaSalida) - Ticket.toMinutes(ticket.parquimetro))/60);
+    const isDay = Ticket.toMinutes(ticket.parquimetro) >= Ticket.toMinutes('06:00') && Ticket.toMinutes(ticket.parquimetro) < Ticket.toMinutes('22:00');
+    return isDay ? horas * 10 : horas * 6;
   }
 }
 
