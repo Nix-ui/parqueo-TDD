@@ -1,11 +1,24 @@
-import { registrar } from './parqueo';
+import { Ticket, Parqueo } from './parqueo';
 
 
 describe('Parqueo',()=>{
   it('Deberia registrar Suzuki con entrada 10:00 en el espacio 1',()=>{
-    expect(registrar(1, 'Suzuki', '10:00')).toEqual({espacio: 1, vehiculo: 'Suzuki', parquimetro: '10:00'});
+    let parqueo = new Parqueo();
+    expect(parqueo.registrar(1, 'Suzuki', '10:00')).toEqual(
+      new Ticket(1, 'Suzuki', '10:00')
+    );
   });
   it("Deberia registrar un vehiculo cualquiera en cualquier parquimetro, en cualquier espacio",()=>{
-    expect(registrar(6,"BMW","15:00")).toEqual({espacio: 6, vehiculo: "BMW", parquimetro: "15:00"});
+    let parqueo = new Parqueo();
+    expect(parqueo.registrar(6,"BMW","15:00")).toEqual(
+      new Ticket(6,"BMW","15:00"));
   });
+  it("Deberia registrar y guardar un ticket en el parqueo",()=>{
+    let parqueo = new Parqueo();
+    parqueo.registrar(1,'Suzuki','10:00');
+    const expectedResult = new Map([
+      [1,new Ticket(1,'Suzuki','10:00')]
+    ]);
+    expect(parqueo.getTickets()).toEqual(expectedResult);
+  })
 });
