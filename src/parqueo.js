@@ -81,6 +81,9 @@ class Parqueo {
       this.isDay(ticket.parquimetro) && this.isDay(horaSalida)? this.calculateDay(ticket.parquimetro, horaSalida):
       this.isNight(ticket.parquimetro) && this.isNight(horaSalida)? this.calculateNight(ticket.parquimetro, horaSalida): 0;
   }
+  eliminarTicket(espacio) {
+    this.tickets.delete(espacio);
+  }
 }
 
 

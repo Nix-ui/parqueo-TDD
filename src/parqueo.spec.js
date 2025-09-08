@@ -56,4 +56,14 @@ describe('Parqueo',()=>{
     let parque = parqueo.registrar(1,'Suzuki','4:10');
     expect(parqueo.calcularPrecio(parque,"9:40")).toEqual(52);
   });
+  it("Deberia eliminar un ticket del parqueo",()=>{
+    let parqueo = new Parqueo();
+    parqueo.registrar(1,'Suzuki','10:00');
+    parqueo.registrar(2,'Misubishi','12:00');
+    parqueo.eliminarTicket(1);
+    const expectedResult = new Map([
+      [2,new Ticket(2,'Misubishi','12:00')]
+    ]);
+    expect(parqueo.getTickets()).toEqual(expectedResult);
+  });
 });

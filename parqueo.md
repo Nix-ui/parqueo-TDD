@@ -22,21 +22,21 @@
 
 > ## Paso 2 Plan de Pruebas
 
-* [ ] Registro y visualizacion del vehiculo y la generacion del ticket
+* [x] Registro y visualizacion del vehiculo y la generacion del ticket
   * $x = espacioDelGaraje, y=vehiculo,z=parquimetro$
-    * [ ] $f(x,y,z) \space \Longrightarrow ticket$
+    * [x] $f(x,y,z) \space \Longrightarrow ticket$
     * $T=numeroDeTicketsEmitidos$
-      * [ ] $T=T+1$
-  * [ ] $x=1;y=Auto("Mitsubishi");z=Parquimetro(13:00)$
-    * [ ] $f(x,y,z)=Ticket(1,Mitsubishi,13:00)$
-* [ ] Registro y visualizacion de la salida del vehiculo teniendo ticket
+      * [x] $T=T+1$
+  * [x] $x=1;y=Auto("Mitsubishi");z=Parquimetro(13:00)$
+    * [x] $f(x,y,z)=Ticket(1,Mitsubishi,13:00)$
+* [x] Registro y visualizacion de la salida del vehiculo teniendo ticket
   * $x=Ticket;\space T=numeroDeTickets;$
-    *  [ ] $f(x) \space \Longrightarrow \space total(bs)$
+    *  [x] $f(x) \space \Longrightarrow \space total(bs)$
        *  Dia($6:00 \eqslantgtr x > 22:00$)
           *  $10 \space \frac{bs}{hr}$
        *  Dia($22:00 \eqslantgtr x > 6:00$)
           *  $6 \space \frac{bs}{hr}$
-    *  [ ] $T = T -1$
+    *  [x] $T = T -1$
     *  [ ]  maximo $50 \space bs$ dia
 *  [ ] Registro y visualizacion de la salida del vehiculo sin ticket ticket
    *  $x=espacioDelGaraje;ticket(x) \in T$

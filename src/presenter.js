@@ -15,6 +15,10 @@ const selectTicket = document.querySelector('#select-ticket');
 const retirarButton = document.querySelector('#retirar-button');
 const diaIngresoR = document.querySelector('#dia-ingreso-r');
 const parquimetroR = document.querySelector('#parquimetro-r');
+const ticketExtraviado = document.querySelector('#ticket-extraviado');
+const hraSalida = document.querySelector('#parquimetro-s');
+const resultadoDiv = document.querySelector('#resultado-div');
+
 let parqueo = new Parqueo();
 
 selectTicket.addEventListener("change", () => {
@@ -40,3 +44,13 @@ parqueoForm.addEventListener('submit', (event) => {
 retirarView.addEventListener('change', () => {
   retirarForm.classList.toggle('hidden');
 });
+
+retirarForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const ticket = parqueo.getTickets().get(parseInt(selectTicket.value));
+  const horaSalida = hraSalida.value;
+  const precio = parqueo.calcularPrecio(ticket, horaSalida);
+  const resultadoDiv = document.querySelector('#resultado-div');
+
+  resultadoDiv.innerHTML = `El precio es de ${precio}`
+})
