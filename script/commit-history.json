@@ -342,17 +342,36 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "606f334c256cc4b992832fb31f2d1f0b67323911",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-11T05:02:24.000Z",
       "message": "fix:Ticket extraviado",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/606f334c256cc4b992832fb31f2d1f0b67323911"
     },
     "stats": {
       "total": 3,
       "additions": 3,
       "deletions": 0,
+      "date": "2025-09-11"
+    },
+    "coverage": 98.36,
+    "test_count": 15,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-11T05:06:21.000Z",
+      "message": "fix: extraviado fuera de rango",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 4,
+      "additions": 2,
+      "deletions": 2,
       "date": "2025-09-11"
     },
     "coverage": 98.36,
