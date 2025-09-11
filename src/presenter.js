@@ -60,7 +60,7 @@ selectTicket.addEventListener("change", () => {
   if (ticket) {
     parquimetroR.value = ticket.parquimetro;
     diaIngresoR.value = toIsoDate(ticket.diaIngreso);
-
+    diaSalidaInput.setAttribute('min',toIsoDate(ticket.diaIngreso));
   }
 });
 function chargeSelectTicket(tickets) {
@@ -84,6 +84,7 @@ parqueoForm.addEventListener('submit', (event) => {
   chargeSelectTicket(parqueo.getTickets());
   parquimetroR.value = ticket.parquimetro;
   diaIngresoR.value = toIsoDate(ticket.diaIngreso);
+  diaSalidaInput.setAttribute('min',toIsoDate(ticket.diaIngreso));
   createTicketTable(parqueo.getTickets());
 });
 

@@ -304,17 +304,36 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "b4ee79f6c89bd19824f568970763c6ba3f07891f",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-11T04:22:53.000Z",
       "message": "fix: Remove comments and console log inecesary",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/b4ee79f6c89bd19824f568970763c6ba3f07891f"
     },
     "stats": {
       "total": 5,
       "additions": 0,
       "deletions": 5,
+      "date": "2025-09-11"
+    },
+    "coverage": 98.36,
+    "test_count": 15,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-11T04:52:23.000Z",
+      "message": "refactor: disabled dates before retire day",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 3,
+      "additions": 2,
+      "deletions": 1,
       "date": "2025-09-11"
     },
     "coverage": 98.36,
