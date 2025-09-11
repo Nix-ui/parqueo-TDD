@@ -1,4 +1,4 @@
-import { Ticket, Parqueo } from '.-parqueo';
+import { Ticket, Parqueo } from './parqueo';
 
 
 describe('Parqueo',()=>{
@@ -34,27 +34,27 @@ describe('Parqueo',()=>{
   it("Deberia devolver el precio de un ticket de menos de 1hr",()=>{
     let parqueo = new Parqueo();
     let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'10:00');
-    expect(parqueo.calcularPrecio(parque,"01-01-2020","10:20").total).toEqual(10);
+    expect(parqueo.checkTotal(parque,"01-01-2020","10:20").total).toEqual(10);
   });
   it("Deberia devolver el precio de un ticket de mas de 1hr en la mañana",()=>{
     let parqueo = new Parqueo();
     let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'10:00');
-    expect(parqueo.calcularPrecio(parque,"01-01-2020","12:20").total).toEqual(30);
+    expect(parqueo.checkTotal(parque,"01-01-2020","12:20").total).toEqual(30);
   });
   it("Deberia devolver el precio de un ticket de de 1hr en la noche",()=>{
     let parqueo = new Parqueo();
     let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'22:00');
-    expect(parqueo.calcularPrecio(parque,"01-01-2020","23:00").total).toEqual(6);
+    expect(parqueo.checkTotal(parque,"01-01-2020","23:00").total).toEqual(6);
   });
   it("Deberia devolver el precio de un ticket que se quedo en la noche y se salio en la mañana",()=>{
     let parqueo = new Parqueo();
     let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'23:00');
-    expect(parqueo.calcularPrecio(parque,"02-01-2020","01:00").total).toEqual(12);
+    expect(parqueo.checkTotal(parque,"02-01-2020","01:00").total).toEqual(12);
   });
   it("Deberia devolver el precio de un ticket que ingreso antes de las 6:00 y se salio en la tarde",()=>{
     let parqueo = new Parqueo();
     let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'4:10');
-    expect(parqueo.calcularPrecio(parque,"01-01-2020","9:40").total).toEqual(52);
+    expect(parqueo.checkTotal(parque,"01-01-2020","9:40").total).toEqual(52);
   });
   it("Deberia eliminar un ticket del parqueo",()=>{
     let parqueo = new Parqueo();
@@ -70,5 +70,10 @@ describe('Parqueo',()=>{
     let parqueo = new Parqueo();
     let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'10:00');
     expect(parqueo.getTickets().get(1).diaIngreso).toEqual("01-01-2020");
+  })
+  it("deberia devolver 50bs como tope por dia",()=>{
+    let parqueo = new Parqueo();
+    let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'10:00');
+    expect(parqueo.calcularPrecio(parque,"01-01-2020","19:00").total).toEqual(50);
   })
 });

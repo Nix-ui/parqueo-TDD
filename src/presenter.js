@@ -45,11 +45,21 @@ function createTicketTable(tickets){
   });
 }
 
+function toIsoDate(date){
+  const [day, month, year] = date.split('/').map(Number);
+  return `${year}-${month}-${day}`;
+}
+
+function toADDMMDate(date){
+  const [year, month, day] = date.split('-').map(Number);
+  return `${day}/${month}/${year}`
+}
+
 selectTicket.addEventListener("change", () => {
   let ticket = parqueo.getTickets().get(parseInt(selectTicket.value));
   if (ticket) {
     parquimetroR.value = ticket.parquimetro;
-    diaIngresoR.value = ticket.diaIngreso;
+    diaIngresoR.value = toIsoDate(ticket.diaIngreso);
 
   }
 });
@@ -69,11 +79,11 @@ parqueoForm.addEventListener('submit', (event) => {
   const espacio = espacioDeEstacionamientoInput.value;
   const vehiculo = vehiculoInput.value;
   const parquimetro = parquimetroInput.value;
-  const diaIngreso = diaIngresoInput.value;
+  const diaIngreso = toADDMMDate(diaIngresoInput.value);
   const ticket = parqueo.registrar(parseInt(espacio), vehiculo, diaIngreso, parquimetro);
   chargeSelectTicket(parqueo.getTickets());
   parquimetroR.value = ticket.parquimetro;
-  diaIngresoR.value = ticket.diaIngreso;
+  diaIngresoR.value = toIsoDate(ticket.diaIngreso);
   createTicketTable(parqueo.getTickets());
 });
 
@@ -101,7 +111,7 @@ function createRetirarTable(ticket,diaSalida ,horaSalida) {
 precioForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const ticket = parqueo.getTickets().get(parseInt(selectTicket.value));
-  const diaSalida = diaSalidaInput.value;
+  const diaSalida = toADDMMDate(diaSalidaInput.value);
   const horaSalida = hraSalida.value;
   const resultadoDiv = document.querySelector('#resultado-div');
   ticketRetirarDiv.classList.remove('hidden');
