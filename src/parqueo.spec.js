@@ -82,4 +82,9 @@ describe('Parqueo',()=>{
     parqueo.marcarExtravio(1);
     expect(parqueo.calcularPrecio(parque,"01-01-2020","19:00").total).toEqual(80);
   })
+  it("Deberia desglosar los dias que se quedo y cuanto se le cobro",()=>{
+    let parqueo = new Parqueo();
+    let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'18:00');
+    expect(parqueo.calcularPrecio(parque,"03-01-2020","19:00").detalle).toEqual([{dia:"Wed Jan 01 2020",monto:50},{dia:"Thu Jan 02 2020",monto:50},{dia:"Fri Jan 03 2020",monto:50}]);
+  })
 });

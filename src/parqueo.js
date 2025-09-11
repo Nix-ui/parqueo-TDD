@@ -98,7 +98,7 @@ class Parqueo {
       const monto = this.calcularDia(actual, finDia);
       detalles.push({
         dia: actual.toDateString(),
-        monto: monto
+        monto: monto > this.limitePorDia ? this.limitePorDia : monto
       })
       total += monto;
       actual = new Date(actual.getFullYear(), actual.getMonth(), actual.getDate() + 1, 0, 0, 0);
@@ -106,7 +106,7 @@ class Parqueo {
     const montoFinal = this.calcularDia(actual,salida);
     detalles.push({
       dia: actual.toDateString(),
-      monto: montoFinal
+      monto: montoFinal > this.limitePorDia ? this.limitePorDia : montoFinal
     })
     total += montoFinal;
     

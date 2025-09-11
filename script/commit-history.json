@@ -228,12 +228,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "bcd94aada31ccbbabe36de7818bc56b72eb7885a",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-11T03:10:57.000Z",
       "message": "feat: si el ticket fue marcado como extraviado se cobra 80bs",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/bcd94aada31ccbbabe36de7818bc56b72eb7885a"
     },
     "stats": {
       "total": 6,
@@ -243,6 +243,25 @@
     },
     "coverage": 96.83,
     "test_count": 13,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-11T03:17:55.000Z",
+      "message": "feat: devuelve un desglose con los motos cobrados dias previos",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 9,
+      "additions": 7,
+      "deletions": 2,
+      "date": "2025-09-11"
+    },
+    "coverage": 96.83,
+    "test_count": 14,
     "failed_tests": 0,
     "conclusion": "success"
   }
