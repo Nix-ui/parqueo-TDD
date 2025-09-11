@@ -76,4 +76,10 @@ describe('Parqueo',()=>{
     let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'10:00');
     expect(parqueo.calcularPrecio(parque,"01-01-2020","19:00").total).toEqual(50);
   })
+  it("deberia devolver 80bs si el ticket es perdido",()=>{
+    let parqueo = new Parqueo();
+    let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'10:00');
+    parqueo.marcarExtravio(1);
+    expect(parqueo.calcularPrecio(parque,"01-01-2020","19:00").total).toEqual(80);
+  })
 });
