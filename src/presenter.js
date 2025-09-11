@@ -83,11 +83,7 @@ parqueoForm.addEventListener('submit', (event) => {
   const ticket = parqueo.registrar(parseInt(espacio), vehiculo, diaIngreso, parquimetro);
   chargeSelectTicket(parqueo.getTickets());
   parquimetroR.value = ticket.parquimetro;
-  console.log(diaIngresoInput.value);
-  console.log(diaIngresoR.value);
   diaIngresoR.value = toIsoDate(ticket.diaIngreso);
-  console.log(toIsoDate(ticket.diaIngreso))
-  console.log(diaIngresoR.value);
   createTicketTable(parqueo.getTickets());
 });
 
@@ -96,7 +92,6 @@ retirarView.addEventListener('change', () => {
 });
 function createRetirarTable(ticket,diaSalida ,horaSalida) {
   const details = parqueo.calcularPrecio(ticket, diaSalida, horaSalida);
-  console.log(details);
   retirarTable.innerHTML = '';
   retirarTable.innerHTML += `
     <tr>

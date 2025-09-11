@@ -285,17 +285,36 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "ff88ca0269ad94a9dcc5d49e6d839b95dcf805b0",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-11T04:20:56.000Z",
       "message": "feat: desglose de dias con limte de cobro diario",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/ff88ca0269ad94a9dcc5d49e6d839b95dcf805b0"
     },
     "stats": {
       "total": 43,
       "additions": 21,
       "deletions": 22,
+      "date": "2025-09-11"
+    },
+    "coverage": 98.36,
+    "test_count": 15,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-11T04:22:53.000Z",
+      "message": "fix: Remove comments and console log inecesary",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 5,
+      "additions": 0,
+      "deletions": 5,
       "date": "2025-09-11"
     },
     "coverage": 98.36,
