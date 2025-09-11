@@ -323,17 +323,36 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "4a19dd4313457b18ac703e39b837642e9b409c86",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-11T04:52:23.000Z",
       "message": "refactor: disabled dates before retire day",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/4a19dd4313457b18ac703e39b837642e9b409c86"
     },
     "stats": {
       "total": 3,
       "additions": 2,
       "deletions": 1,
+      "date": "2025-09-11"
+    },
+    "coverage": 98.36,
+    "test_count": 15,
+    "failed_tests": 0,
+    "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-11T05:02:24.000Z",
+      "message": "fix:Ticket extraviado",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 3,
+      "additions": 3,
+      "deletions": 0,
       "date": "2025-09-11"
     },
     "coverage": 98.36,

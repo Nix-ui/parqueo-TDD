@@ -116,6 +116,9 @@ precioForm.addEventListener('submit', (event) => {
   const resultadoDiv = document.querySelector('#resultado-div');
   ticketRetirarDiv.classList.remove('hidden');
   createRetirarTable(ticket, diaSalida, horaSalida);
+  if(ticketExtraviado.checked){
+    ticket.perdido = true;
+  }
   retirarForm.innerHTML = `<input type="submit" value="Retirar" id="retirar-button">`;
   retirarForm.classList.remove('hidden');
 })
