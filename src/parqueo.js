@@ -1,85 +1,125 @@
 class Ticket{
+  diaIngreso;
   espacio;
   vehiculo;
   parquimetro;
-  constructor(espacio, vehiculo, parquimetro) {
+  perdido;
+  constructor(espacio, vehiculo, diaIngreso, parquimetro) {
+    this.diaIngreso = diaIngreso;
     this.espacio = espacio;
     this.vehiculo = vehiculo;
     this.parquimetro = parquimetro;
+    this.perdido = false;
   }
-  static toMinutes(hora) {
-    const [hours, minutes] = hora.split(':').map(Number);
-    return parseInt(hours) * 60 + parseInt(minutes);
+  static toMinutes(ingreso,salida,diaInicio,diaFin) {
+    const inicio = Math.max(ingreso.getTime(),diaInicio.getTime());
+    const fin = Math.min(salida.getTime(),diaFin.getTime());
+    return Math.max(0,(fin - inicio) / (1000 * 60));
+  }
+  static toDate(dia, hora) {
+    const [year, month, day] = dia.split('-').map(Number);
+    const [h, m] = hora.split(':').map(Number);
+    return new Date(year, month - 1, day, h, m);
   }
 }
 class Parqueo {
   tickets = new Map();
+  tarifaDia = 10;
+  tarifaNoche = 6;
 
-  registrar(espacio, vehiculo, parquimetro) {
-    this.tickets.set(espacio, new Ticket(espacio, vehiculo, parquimetro));
+  registrar(espacio, vehiculo, diaIngreso, parquimetro) {
+    this.tickets.set(espacio, new Ticket(espacio, vehiculo, diaIngreso, parquimetro));
     return this.tickets.get(espacio);
   }
-
+  marcarExtravio(espacio) {
+    this.tickets.get(espacio).perdido = true;
+  }
   getTickets() {
     return this.tickets;
   }
 
-  calculateDay(hraIngreso, hraSalida) {
-    let minutes = Ticket.toMinutes(hraSalida) - Ticket.toMinutes(hraIngreso);
-    if (minutes < 0) minutes += Ticket.toMinutes("24:00");
+  calculateDay(ingreso, salida) {
+    const inicioDia = new Date(ingreso.getFullYear(),ingreso.getMonth(),ingreso.getDate(),6,0,0);
+    const finDia = new Date(ingreso.getFullYear(),ingreso.getMonth(),ingreso.getDate(),22,0,0);
+    const minutes = Ticket.toMinutes(ingreso, salida, inicioDia, finDia);
     const horas = Math.ceil(minutes / 60);
-    return horas * 10;
+    return horas * this.tarifaDia;
   }
 
-  calculateNight(hraIngreso, hraSalida) {
-    let minutes = Ticket.toMinutes(hraSalida) - Ticket.toMinutes(hraIngreso);
-    if (minutes < 0) minutes += Ticket.toMinutes("24:00");
-    const horas = Math.ceil(minutes / 60);
-    return horas * 6;
+  calculateNight(ingreso, salida) {
+    // Período nocturno 1: desde 00:00 hasta 06:00 del mismo día
+    const inicioNoche1 = new Date(ingreso.getFullYear(), ingreso.getMonth(), ingreso.getDate(), 0, 0, 0);
+    const finNoche1 = new Date(ingreso.getFullYear(), ingreso.getMonth(), ingreso.getDate(), 6, 0, 0);
+
+    // Período nocturno 2: desde 22:00 hasta 23:59:59 del mismo día
+    const inicioNoche2 = new Date(ingreso.getFullYear(), ingreso.getMonth(), ingreso.getDate(), 22, 0, 0);
+    const finNoche2 = new Date(ingreso.getFullYear(), ingreso.getMonth(), ingreso.getDate(), 23, 59, 59, 999);
+
+    const minutesNoche1 = Ticket.toMinutes(ingreso, salida, inicioNoche1, finNoche1);
+    const minutesNoche2 = Ticket.toMinutes(ingreso, salida, inicioNoche2, finNoche2);
+    
+    const totalMinutesNoche = minutesNoche1 + minutesNoche2;
+    return totalMinutesNoche > 0 ? Math.ceil(totalMinutesNoche / 60) * this.tarifaNoche : 0;
   }
 
-  calculateMix(hraIngreso, hraSalida) {
-    if (this.isNight(hraIngreso) && this.isDay(hraSalida)) {
-      return (
-        this.calculateNight(hraIngreso, "06:00") +
-        this.calculateDay("06:00", hraSalida)
-      );
+  calcularDia(ingreso,salida){
+    return this.calculateDay(ingreso,salida)+this.calculateNight(ingreso,salida);
+  }
+
+  calcularPrecio(ticket,diaSalida, horaSalida) {
+    if (ticket.perdido) return{
+      total: 80,
+      detalle: 'Ticket Extraviado'
     }
-    // Si entra de día y sale de noche
-    if (this.isDay(hraIngreso) && this.isNight(hraSalida)) {
-      return (
-        this.calculateDay(hraIngreso, "22:00") +
-        this.calculateNight("22:00", hraSalida)
-      );
+    console.log(diaSalida,ticket.diaIngreso)
+    const ingreso = Ticket.toDate(ticket.diaIngreso, ticket.parquimetro);
+    const salida = Ticket.toDate(diaSalida, horaSalida);
+    if(ingreso >= salida)return {
+      error:true,
+      detalle: 'La hora de salida debe ser posterior a la hora de ingreso'
     }
-    return 0;
-  }
-
-  isDay(hra) {
-    return (
-      Ticket.toMinutes(hra) >= Ticket.toMinutes("06:00") &&
-      Ticket.toMinutes(hra) < Ticket.toMinutes("22:00")
-    );
-  }
-
-  isNight(hra) {
-    return (
-      Ticket.toMinutes(hra) >= Ticket.toMinutes("22:00") ||
-      Ticket.toMinutes(hra) < Ticket.toMinutes("06:00")
-    );
-  }
-
-  isMixed(hraIngreso, hraSalida) {
-    return (
-      (this.isDay(hraIngreso) && this.isNight(hraSalida)) ||
-      (this.isNight(hraIngreso) && this.isDay(hraSalida))
-    );
-  }
-
-  calcularPrecio(ticket, horaSalida) {
-    return this.isMixed(ticket.parquimetro, horaSalida)? this.calculateMix(ticket.parquimetro, horaSalida):
-      this.isDay(ticket.parquimetro) && this.isDay(horaSalida)? this.calculateDay(ticket.parquimetro, horaSalida):
-      this.isNight(ticket.parquimetro) && this.isNight(horaSalida)? this.calculateNight(ticket.parquimetro, horaSalida): 0;
+    if(ingreso.toDateString() === salida.toDateString()) {
+      console.log('entro');
+      console.log(ingreso,salida);
+      console.log(ingreso.toDateString(),salida.toDateString());
+      const monto = this.calcularDia(ingreso, salida);
+      return {
+        total: monto,
+        detalle: [{
+          dia: ingreso.toDateString(),
+          monto: monto
+        }]
+      }
+    }
+    
+    let actual = new Date(ingreso);
+    let detalles = [];
+    let total = 0;
+    
+    while(actual.toDateString() !== salida.toDateString()){
+      const finDia = new Date(actual.getFullYear(),actual.getMonth(),actual.getDate(),23,59,59,999);
+      const monto = this.calcularDia(actual, finDia);
+      detalles.push({
+        dia: actual.toDateString(),
+        monto: monto
+      })
+      total += monto;
+      // Avanzar al siguiente día
+      actual = new Date(actual.getFullYear(), actual.getMonth(), actual.getDate() + 1, 0, 0, 0);
+    }
+    
+    // Calcular el último día (día de salida)
+    const montoFinal = this.calcularDia(actual,salida);
+    detalles.push({
+      dia: actual.toDateString(),
+      monto: montoFinal
+    })
+    total += montoFinal;
+    
+    return {
+      total: total,
+      detalle: detalles
+    }
   }
   eliminarTicket(espacio) {
     this.tickets.delete(espacio);

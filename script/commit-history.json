@@ -171,12 +171,12 @@
     "conclusion": "success"
   },
   {
-    "sha": "HEAD",
+    "sha": "de6710e83d587a089d2cfd60ad90c4b969d5922d",
     "author": "Matheo Quiroga",
     "commit": {
       "date": "2025-09-08T03:23:04.000Z",
       "message": "fear: se elimina un ticket del parqueo",
-      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/de6710e83d587a089d2cfd60ad90c4b969d5922d"
     },
     "stats": {
       "total": 49,
@@ -188,5 +188,24 @@
     "test_count": 10,
     "failed_tests": 0,
     "conclusion": "success"
+  },
+  {
+    "sha": "HEAD",
+    "author": "Matheo Quiroga",
+    "commit": {
+      "date": "2025-09-11T02:37:39.000Z",
+      "message": "refactor: all code and issues for transformation date",
+      "url": "https://github.com/Nix-ui/parqueo-TDD/commit/HEAD"
+    },
+    "stats": {
+      "total": 357,
+      "additions": 246,
+      "deletions": 111,
+      "date": "2025-09-11"
+    },
+    "coverage": 0,
+    "test_count": 0,
+    "failed_tests": 0,
+    "conclusion": "neutral"
   }
 ]

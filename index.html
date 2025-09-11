@@ -27,20 +27,23 @@
       <table>
         <tr>
           <th>Ticket</th>
-          <th>Parquimetro</th>
+          <th>Vehiculo</th>
+          <th>Dia Ingreso</th>
           <th>Entrada</th>
-          <th>Salida</th>
         </tr>
+        <tbody id="tickets-table">
+
+        </tbody>
       </table>
     </div>
     <label for="retirar-view">Retirar</label>
     <input type="checkbox" name="retirar-view" id="retirar-view">
-    <form id="retirar-form" class="hidden">
+    <form id="precio-form" class="hidden">
       <label for="ticket">Ticket</label>
       <select name="ticket" id="select-ticket">
       </select>
       <label for="dia-ingreso-r">Dia Ingreso</label>
-      <input type="date" name="dia-ingreso-r" disabled id="dia-ingreso-r">
+      <input type="date" id="dia-ingreso-r" disabled id="dia-ingreso-r">
       <label for="parquimetro-r">Hr Ingreso</label>
       <input type="time" name="parquimetro-r" disabled id="parquimetro-r">
       <label for="dia-salida">Dia Salida</label>
@@ -51,9 +54,27 @@
       <input type="checkbox" name="ticket-extraviado" id="ticket-extraviado">
       <input type="submit" value="Retirar" id="retirar-button" />
     </form>
-    <div>
-      <p id="resultado-div"></p>
+    <div id="ticket-retirar-div" class="hidden">
+      <h2>Tickets</h2>
+      <table>
+        <tr>
+          <th>Ticket</th>
+          <th>Vehiculo</th>
+          <th>Dia Ingreso</th>
+          <th>Hora de Entrada</th>
+          <th>Dia Salida</th>
+          <th>Hora Salida</th>
+          <th>Extraviado</th>
+          <th>Detalle</th>
+          <th>Total</th>
+        </tr>
+        <tbody id="retirar-table">
+
+        </tbody>
+      </table>
     </div>
+    <form id="retirar-form" class="hidden">
+    </form>
 
     <script type="module" src="./src/presenter.js"></script>
   </body>
