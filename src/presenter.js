@@ -27,7 +27,7 @@ function clearPrecioForm() {
   selectTicket.value = '';
   diaIngresoR.value = '';
   parquimetroR.value = '';
-  diaSalida.value = '';
+  diaSalidaInput.value = '';
   hraSalida.value = '';
   ticketExtraviado.checked = false;
 }
@@ -46,13 +46,13 @@ function createTicketTable(tickets){
 }
 
 function toIsoDate(date){
-  const [day, month, year] = date.split('/').map(Number);
+  const [day, month, year] = date.split('-').map(String);
   return `${year}-${month}-${day}`;
 }
 
 function toADDMMDate(date){
-  const [year, month, day] = date.split('-').map(Number);
-  return `${day}/${month}/${year}`
+  const [year, month, day] = date.split('-').map(String);
+  return `${day}-${month}-${year}`
 }
 
 selectTicket.addEventListener("change", () => {
@@ -83,7 +83,11 @@ parqueoForm.addEventListener('submit', (event) => {
   const ticket = parqueo.registrar(parseInt(espacio), vehiculo, diaIngreso, parquimetro);
   chargeSelectTicket(parqueo.getTickets());
   parquimetroR.value = ticket.parquimetro;
+  console.log(diaIngresoInput.value);
+  console.log(diaIngresoR.value);
   diaIngresoR.value = toIsoDate(ticket.diaIngreso);
+  console.log(toIsoDate(ticket.diaIngreso))
+  console.log(diaIngresoR.value);
   createTicketTable(parqueo.getTickets());
 });
 
@@ -103,7 +107,7 @@ function createRetirarTable(ticket,diaSalida ,horaSalida) {
     <th>${diaSalida}</th>
     <th>${horaSalida}</th>
     <th>${ticket.perdido}</th>
-    <th>${details.detalle.toString()}</th>
+    <th>${JSON.stringify(details.detalle,null,2)}</th>
     <th>${details.total}</th>
     </tr>
   `

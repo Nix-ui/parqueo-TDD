@@ -80,11 +80,12 @@ class Parqueo {
     
     if(ingreso.toDateString() === salida.toDateString()) {
       const monto = this.calcularDia(ingreso, salida);
+      const montoLimitado = monto > this.limitePorDia ? this.limitePorDia : monto;
       return {
-        total: monto,
+        total: montoLimitado,
         detalle: [{
           dia: ingreso.toDateString(),
-          monto: monto
+          monto: montoLimitado
         }]
       }
     }
@@ -96,19 +97,21 @@ class Parqueo {
     while(actual.toDateString() !== salida.toDateString()){
       const finDia = new Date(actual.getFullYear(),actual.getMonth(),actual.getDate(),23,59,59,999);
       const monto = this.calcularDia(actual, finDia);
+      const montoLimitado = monto > this.limitePorDia ? this.limitePorDia : monto;
       detalles.push({
         dia: actual.toDateString(),
-        monto: monto > this.limitePorDia ? this.limitePorDia : monto
+        monto: montoLimitado
       })
-      total += monto;
+      total += montoLimitado;
       actual = new Date(actual.getFullYear(), actual.getMonth(), actual.getDate() + 1, 0, 0, 0);
     }
     const montoFinal = this.calcularDia(actual,salida);
+    const montoFinalLimitado = montoFinal > this.limitePorDia ? this.limitePorDia : montoFinal;
     detalles.push({
       dia: actual.toDateString(),
-      monto: montoFinal > this.limitePorDia ? this.limitePorDia : montoFinal
+      monto: montoFinalLimitado
     })
-    total += montoFinal;
+    total += montoFinalLimitado;
     
     return {
       total: total,
@@ -117,15 +120,7 @@ class Parqueo {
   }
   calcularPrecio(ticket, diaSalida, horaSalida) {
     let result = this.checkTotal(ticket,diaSalida, horaSalida);
-    if(ticket.perdido){
-      return result;
-    }
-    if(result.total > this.limitePorDia){
-      result.total = this.limitePorDia;
-      return result;
-    }else{
-      return result;
-    }
+    return result;
   }
   eliminarTicket(espacio) {
     this.tickets.delete(espacio);

@@ -54,7 +54,7 @@ describe('Parqueo',()=>{
   it("Deberia devolver el precio de un ticket que ingreso antes de las 6:00 y se salio en la tarde",()=>{
     let parqueo = new Parqueo();
     let parque = parqueo.registrar(1,'Suzuki',"01-01-2020",'4:10');
-    expect(parqueo.checkTotal(parque,"01-01-2020","9:40").total).toEqual(52);
+    expect(parqueo.checkTotal(parque,"01-01-2020","9:40").total).toEqual(50);
   });
   it("Deberia eliminar un ticket del parqueo",()=>{
     let parqueo = new Parqueo();
